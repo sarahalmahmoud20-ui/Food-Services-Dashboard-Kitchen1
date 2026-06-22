@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Al Hammadi Hospital - Food Services Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a1a1a;}
+.hdr{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:3px solid #1565C0;background:#fff;}
+.logo-ar{font-size:22px;font-weight:700;color:#1565C0;direction:rtl;}
+.logo-en{font-size:15px;font-weight:700;color:#1565C0;}
+.hm{flex:1;margin-left:16px;padding-left:16px;border-left:2px solid #e0e0e0;}
+.hm h1{font-size:18px;font-weight:700;}.hm p{font-size:12px;color:#777;margin-top:2px;}
+.hr{text-align:right;font-size:12px;color:#777;line-height:1.8;}
+.mr{display:flex;gap:6px;margin-top:5px;justify-content:flex-end;}
+.mbtn{padding:5px 14px;border-radius:20px;border:2px solid #ddd;background:#f5f5f5;color:#777;font-size:12px;font-weight:700;cursor:pointer;}
+.mbtn.ab{background:#FFF8E1;color:#E65100;border-color:#FFB300;}
+.mbtn.al{background:#E8F5E9;color:#2E7D32;border-color:#43A047;}
+.mbtn.ad{background:#E8EAF6;color:#283593;border-color:#5C6BC0;}
+.sb{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px 24px;background:#e8eef5;border-bottom:1px solid #d0d9e3;}
+.sc{background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #d0d9e3;}
+.sl{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.sv{font-size:26px;font-weight:700;}
+.sv.bl{color:#1565C0;}.sv.gr{color:#2E7D32;}.sv.pu{color:#6A1B9A;}.sv.re{color:#C62828;}.sv.am{color:#E65100;}
+.ct{display:flex;align-items:center;gap:10px;padding:10px 24px;flex-wrap:wrap;border-bottom:1px solid #d0d9e3;background:#fff;}
+.ct label{font-size:13px;color:#555;font-weight:600;}
+.ct select,.ct input{font-size:13px;padding:5px 10px;border-radius:6px;border:1px solid #ccc;background:#f9f9f9;height:32px;outline:none;}
+#rc{font-size:12px;color:#888;margin-left:auto;}
+.dh{padding:8px 18px;background:#1b8fa8;display:inline-block;color:#fff;font-weight:700;font-size:13px;margin:14px 24px 0;border-radius:4px;}
+.ws{padding:0 24px 16px;}
+.wl{font-size:11px;font-weight:700;color:#1565C0;text-transform:uppercase;letter-spacing:.08em;padding:10px 0 6px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #1565C0;margin-bottom:0;}
+.wc{background:#1565C0;color:#fff;border-radius:999px;font-size:10px;padding:2px 8px;}
+.wpb{margin-left:auto;background:#1565C0;color:#fff;border:none;border-radius:5px;padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;}
+.udbar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#fff8ee;border:1px solid #ffe0b2;border-top:none;margin-bottom:10px;flex-wrap:wrap;border-radius:0 0 6px 6px;}
+.udbar-lbl{font-size:11px;font-weight:700;color:#E65100;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+.udb{border:none;border-radius:5px;padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+.uki{background:#FFF3E0;color:#E65100;border:1.5px solid #FFB300;}
+.ukd{background:#E65100;color:#fff;border:1.5px solid #E65100;cursor:default;}
+.uni{background:#E8F5E9;color:#2E7D32;border:1.5px solid #66BB6A;}
+.und{background:#2E7D32;color:#fff;border:1.5px solid #2E7D32;cursor:default;}
+.udur{font-size:11px;font-weight:700;color:#1565C0;background:#e3f2fd;border-radius:3px;padding:2px 8px;margin-left:auto;}
+.card{background:#fff;border:1px solid #d8e4f0;border-left:4px solid #1b8fa8;border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.card.npo{border-left-color:#C62828;background:#fffafa;}
+.card.dis{border-left-color:#90A4AE;opacity:.65;}
+.card.iso{border-left-color:#E65100;}
+.ctop{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 8px;}
+.ava{width:44px;height:44px;border-radius:50%;background:#e8eef5;border:2px solid #b0c8e8;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ava svg{width:24px;height:24px;fill:#1565C0;}
+.pi{flex:1;}.pn{font-size:15px;font-weight:700;color:#1565C0;margin-bottom:2px;}
+.pm{font-size:12px;color:#555;line-height:1.8;}.pm span{margin-right:10px;}
+.cols{display:grid;grid-template-columns:1fr 1fr 2fr;border-top:1px solid #e8eef5;}
+.col{padding:8px 14px;border-right:1px solid #e8eef5;}.col:last-child{border-right:none;}
+.coll{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.colv{font-size:12px;font-weight:600;}
+.dbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#f7fafd;border-top:1px solid #e8eef5;flex-wrap:wrap;}
+.db{border:none;border-radius:5px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+.ki{background:#FFF3E0;color:#E65100;border:1.5px solid #FFB300;}
+.kd{background:#E65100;color:#fff;border:1.5px solid #E65100;cursor:default;}
+.ni{background:#E8F5E9;color:#2E7D32;border:1.5px solid #66BB6A;}
+.nd{background:#2E7D32;color:#fff;border:1.5px solid #2E7D32;cursor:default;}
+.dur{font-size:11px;font-weight:700;color:#1565C0;background:#e3f2fd;border-radius:3px;padding:2px 8px;}
+.stb{background:#7B1FA2;color:#fff;border:none;border-radius:5px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;}
+.cb{border-top:1px dashed #b0c8e8;background:#f5f0ff;padding:8px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.cl{font-size:11px;font-weight:700;color:#7B1FA2;text-transform:uppercase;white-space:nowrap;}
+.ci{font-size:12px;color:#333;flex:1;}
+.csb{background:#7B1FA2;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+.br{background:#E8F5E9;color:#2E7D32;}.bd{background:#FFF3E0;color:#E65100;}
+.bn{background:#FFEBEE;color:#C62828;border:1px solid #FFCDD2;}
+.bc{background:#E3F2FD;color:#1565C0;}.bk{background:#EDE7F6;color:#4527A0;}
+.bl2{background:#E0F7FA;color:#00695C;}.bs{background:#FCE4EC;color:#AD1457;}
+.sa{display:inline-block;background:#E8F5E9;color:#2E7D32;border:1px solid #C8E6C9;border-radius:4px;font-size:11px;padding:2px 7px;font-weight:700;}
+.sdis{display:inline-block;background:#ECEFF1;color:#546E7A;border:1px solid #CFD8DC;border-radius:4px;font-size:11px;padding:2px 7px;font-weight:700;}
+.siso{display:inline-block;background:#FFF3E0;color:#E65100;border:1px solid #FFE0B2;border-radius:4px;font-size:11px;padding:2px 7px;font-weight:700;}
+.at{display:inline-block;background:#FFEBEE;color:#C62828;border:1px solid #FFCDD2;border-radius:3px;font-size:11px;padding:1px 6px;margin:1px 2px 1px 0;font-weight:600;}
+.mv{color:#2E7D32;font-weight:600;font-size:12px;}.nmv{color:#aaa;font-size:12px;}.npov{color:#C62828;font-weight:700;font-size:12px;}
+.mbg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center;}
+.mbg.open{display:flex;}
+.mdl{background:#fff;border-radius:10px;padding:24px;max-width:460px;width:90%;}
+.mdl h2{font-size:16px;font-weight:700;color:#1565C0;margin-bottom:14px;border-bottom:2px solid #e0e0e0;padding-bottom:8px;}
+.sbox{border:2px dashed #1565C0;border-radius:8px;padding:14px 18px;background:#f7fafd;line-height:2;}
+.shos{font-size:13px;font-weight:700;color:#1565C0;border-bottom:1px solid #b0c8e8;padding-bottom:5px;margin-bottom:6px;display:flex;justify-content:space-between;}
+.srow{display:flex;gap:6px;margin-bottom:2px;}
+.slb{font-weight:700;color:#555;min-width:105px;font-size:12px;}.sva{font-size:12px;color:#1a1a1a;}
+.mac{display:flex;gap:10px;margin-top:14px;}
+.mpb{background:#1565C0;color:#fff;border:none;border-radius:6px;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;flex:1;}
+.mcb{background:#eee;color:#333;border:none;border-radius:6px;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hm" style="margin-left:0;padding-left:0;border-left:none;"><h1>Food Services Dashboard &mdash; Kitchen</h1><p>Inpatient meal management &amp; dietary tracking</p></div>
+  <div class="hr">
+    <div id="clock" style="font-size:15px;font-weight:700;color:#1a1a1a;"></div>
+    <div id="dstamp" style="font-size:11px;"></div>
+    <div style="font-size:12px;color:#555;font-weight:600;margin-top:3px;">Current meal:</div>
+    <div class="mr">
+      <button class="mbtn" id="bb" onclick="setMeal('breakfast')">&#9728; Breakfast</button>
+      <button class="mbtn al" id="bl" onclick="setMeal('lunch')">&#9749; Lunch</button>
+      <button class="mbtn" id="bd" onclick="setMeal('dinner')">&#127769; Dinner</button>
+    </div>
+  </div>
+</div>
+<div class="sb">
+  <div class="sc"><div class="sl">Total Patients</div><div class="sv bl" id="st"></div></div>
+  <div class="sc"><div class="sl">Admitted</div><div class="sv gr" id="sa"></div></div>
+  <div class="sc"><div class="sl">Discharged</div><div class="sv pu" id="sdi"></div></div>
+  <div class="sc"><div class="sl">NPO</div><div class="sv re" id="sn"></div></div>
+  <div class="sc"><div class="sl">Meals Ordered</div><div class="sv am" id="sm"></div></div>
+</div>
+<div class="ct">
+  <label>Ward:</label><select id="wf"><option value="">All wards</option></select>
+  <label>Diet:</label>
+  <select id="df">
+    <option value="">All diets</option><option value="regular">Regular</option>
+    <option value="diabetic">Diabetic</option><option value="npo">NPO</option>
+    <option value="cardiac">Cardiac</option><option value="renal">Renal</option>
+    <option value="liquid">Clear liquid</option><option value="soft">Soft diet</option>
+  </select>
+  <label>Status:</label>
+  <select id="sf">
+    <option value="">All statuses</option><option value="admitted">Admitted</option>
+    <option value="discharged">Discharged</option><option value="isolated">Isolated</option>
+  </select>
+  <label>Search:</label><input type="text" id="si" placeholder="Name or MRN..." style="width:180px;">
+  <span id="rc"></span>
+  <button id="exportKpiXlsxBtn" style="margin-left:8px;background:#2E7D32;color:#fff;border:none;border-radius:6px;padding:6px 16px;font-size:12px;font-weight:700;cursor:pointer;">&#128202; Export KPI Excel</button>
+</div>
+<div class="mbg" id="MOD">
+  <div class="mdl">
+    <h2 id="mtitle">Sticker</h2>
+    <div class="sbox" id="mcontent"></div>
+    <div class="mac">
+      <button class="mpb" onclick="doPrint()">&#128424; Print Sticker</button>
+      <button class="mcb" onclick="closeMod()">Close</button>
+    </div>
+  </div>
+</div>
+<div id="main"></div>
+<script>
+var CM='lunch', DS={}, UDS={}, SH='', KPILOG=[];
+
+function logKpi(type, ward, patientName, mrn, room, diet, meal, sentTime, arrivedTime){
+  var mins = arrivedTime ? Math.round((arrivedTime - sentTime)/60000) : null;
+  KPILOG.push({
+    date: new Date(sentTime).toLocaleDateString('en-GB'),
+    meal: meal,
+    type: type,
+    ward: ward,
+    patientName: patientName||'',
+    mrn: mrn||'',
+    room: room||'',
+    diet: diet||'',
+    sentTime: new Date(sentTime).toLocaleTimeString('en-SA',{hour:'2-digit',minute:'2-digit'}),
+    arrivedTime: arrivedTime ? new Date(arrivedTime).toLocaleTimeString('en-SA',{hour:'2-digit',minute:'2-digit'}) : '',
+    deliveryMins: mins !== null ? mins : ''
+  });
+}
+var P=[
+  {id:1,  n:"Ahmed Al-Rashidi",   m:"MRN-10042",ward:"ICU",              room:"ICU-Bed 3",    diet:"npo",     st:"admitted",  al:[],                 dr:"DR. HASSAN AL-AMRI",    sp:"Intensive Care",    sid:"13441",bk:"",ln:"",dn:"",co:null},
+  {id:2,  n:"Fatima Al-Zahrani",  m:"MRN-20817",ward:"Medical Ward 1",   room:"MW1-Room 204", diet:"diabetic",st:"admitted",  al:["Nuts","Shellfish"],dr:"DR. MONA AL-FAISAL",    sp:"Internal Medicine", sid:"13892",bk:"Oatmeal, boiled egg, OJ",ln:"Grilled chicken, steamed veg, brown rice",dn:"Grilled fish, salad, wheat bread",co:{n:"Hessa Al-Zahrani",r:"Mother",d:"regular",a:[]}},
+  {id:3,  n:"Mohammed Al-Otaibi", m:"MRN-31155",ward:"Surgical Ward 2",  room:"SW2-Room 115", diet:"soft",    st:"admitted",  al:[],                 dr:"DR. KHALID AL-SHEHRI",  sp:"General Surgery",   sid:"14047",bk:"Soft porridge, banana, warm milk",ln:"Mashed potato, steamed fish, soup",dn:"Soft pasta, yogurt, fruit puree",co:null},
+  {id:4,  n:"Nora Al-Ghamdi",     m:"MRN-40263",ward:"OB Ward 1",        room:"OB1-Room 08",  diet:"regular", st:"admitted",  al:["Latex (food)"],   dr:"DR. SARA AL-DOSARI",    sp:"Obstetrics",        sid:"14108",bk:"Toast, cheese, juice, fruit",ln:"Mixed salad, grilled meat, rice",dn:"Chicken soup, bread, fruit",co:{n:"Khalid Al-Ghamdi",r:"Husband",d:"regular",a:["Seafood"]}},
+  {id:5,  n:"Khalid Al-Shehri",   m:"MRN-55390",ward:"PICU",             room:"PICU-Bed 2",   diet:"npo",     st:"admitted",  al:[],                 dr:"DR. REEM AL-ENEZI",     sp:"Pediatric ICU",     sid:"13654",bk:"",ln:"",dn:"",co:{n:"Mona Al-Shehri",r:"Mother",d:"regular",a:[]}},
+  {id:6,  n:"Sara Al-Dosari",     m:"MRN-61047",ward:"Oncology Unit",    room:"ONC-Room 301", diet:"renal",   st:"isolated",  al:["Sulfa","Eggs"],   dr:"DR. FAISAL AL-SUBAIE",  sp:"Oncology",          sid:"14312",bk:"Low-K toast, apple juice",ln:"Low-potassium meal, white rice, boiled chicken",dn:"Renal soup, white bread, tea",co:null},
+  {id:7,  n:"Abdullah Al-Harbi",  m:"MRN-72831",ward:"Dialysis Unit",    room:"DIA-Chair 5",  diet:"renal",   st:"admitted",  al:[],                 dr:"DR. TURKI AL-HARTHI",   sp:"Nephrology",        sid:"13790",bk:"White toast, jam, water",ln:"Renal diet plate, pasta, steamed veg",dn:"Boiled chicken, white rice, low-K soup",co:null},
+  {id:8,  n:"Maha Al-Qahtani",    m:"MRN-83602",ward:"Pediatric Ward 1", room:"PW1-Room 412", diet:"regular", st:"discharged",al:["Peanuts"],        dr:"DR. NAWAF AL-SUBAIE",   sp:"Pediatrics",        sid:"13447",bk:"",ln:"",dn:"",co:null},
+  {id:9,  n:"Tariq Al-Amri",      m:"MRN-94710",ward:"ICU Step-Down",    room:"SDP-Bed 7",    diet:"cardiac", st:"admitted",  al:[],                 dr:"DR. WALEED AL-RASHEED", sp:"Cardiology",        sid:"14563",bk:"Oatmeal, skimmed milk, apple",ln:"Low-sodium meal, steamed fish, salad",dn:"Grilled turkey, broccoli, brown rice",co:null},
+  {id:10, n:"Hind Al-Mutairi",    m:"MRN-00538",ward:"LTACO 1",          room:"LTC1-Room 22", diet:"liquid",  st:"admitted",  al:["Gluten"],         dr:"DR. DALAL AL-ANAZI",    sp:"Long-Term Care",    sid:"14891",bk:"Clear broth, juice",ln:"Clear broth, juice, gelatin",dn:"Warm broth, electrolyte drink",co:{n:"Reem Al-Mutairi",r:"Daughter",d:"regular",a:[]}},
+  {id:11, n:"Faisal Al-Subaie",   m:"MRN-11204",ward:"ICU 2",            room:"ICU2-Bed 1",   diet:"npo",     st:"admitted",  al:[],                 dr:"DR. HASSAN AL-AMRI",    sp:"Intensive Care",    sid:"13441",bk:"",ln:"",dn:"",co:null},
+  {id:12, n:"Reem Al-Enezi",      m:"MRN-22391",ward:"Medical Ward 2",   room:"MW2-Room 310", diet:"diabetic",st:"admitted",  al:["Aspirin"],        dr:"DR. MONA AL-FAISAL",    sp:"Internal Medicine", sid:"13892",bk:"Boiled egg, cucumber, wheat toast",ln:"Grilled fish, broccoli, wheat bread",dn:"Grilled chicken, mixed salad, barley",co:{n:"Nasser Al-Enezi",r:"Father",d:"diabetic",a:["Nuts"]}},
+  {id:13, n:"Yousef Al-Dossari",  m:"MRN-33478",ward:"Surgical Ward 1",  room:"SW1-Room 201", diet:"npo",     st:"admitted",  al:[],                 dr:"DR. KHALID AL-SHEHRI",  sp:"General Surgery",   sid:"14047",bk:"",ln:"",dn:"",co:null},
+  {id:14, n:"Lama Al-Qahtani",    m:"MRN-44565",ward:"OB Ward 2",        room:"OB2-Room 14",  diet:"regular", st:"admitted",  al:["Dairy"],          dr:"DR. SARA AL-DOSARI",    sp:"Obstetrics",        sid:"14108",bk:"Toast, jam, OJ, fruit salad",ln:"Chicken soup, rice, fruit salad",dn:"Grilled meat, veg, soup",co:{n:"Wafa Al-Qahtani",r:"Mother",d:"regular",a:[]}},
+  {id:15, n:"Omar Al-Ajmi",       m:"MRN-55652",ward:"Surgical Ward 3",  room:"SW3-Room 108", diet:"soft",    st:"admitted",  al:[],                 dr:"DR. MAJED AL-ANAZI",    sp:"Colorectal Surgery",sid:"14102",bk:"Soft egg, mashed potato, warm juice",ln:"Mashed sweet potato, minced chicken, pudding",dn:"Soft pasta with butter, warm milk",co:null},
+  {id:16, n:"Noura Al-Harbi",     m:"MRN-66739",ward:"Oncology Unit",    room:"ONC-Room 305", diet:"regular", st:"admitted",  al:["Shellfish"],      dr:"DR. FAISAL AL-SUBAIE",  sp:"Oncology",          sid:"14312",bk:"Ful medames, bread, tea",ln:"Grilled chicken, salad, brown rice",dn:"Lentil soup, bread, fruit",co:null},
+  {id:17, n:"Saud Al-Mutairi",    m:"MRN-77826",ward:"Dialysis Unit",    room:"DIA-Chair 2",  diet:"renal",   st:"admitted",  al:[],                 dr:"DR. TURKI AL-HARTHI",   sp:"Nephrology",        sid:"13790",bk:"Low-P cereal, rice milk",ln:"Low-phosphorus plate, white rice, steamed veg",dn:"Boiled chicken, white bread, water",co:null},
+  {id:18, n:"Rima Al-Shammari",   m:"MRN-88913",ward:"Pediatric Ward 2", room:"PW2-Room 506", diet:"regular", st:"admitted",  al:["Peanuts","Tree nuts"],dr:"DR. NAWAF AL-SUBAIE",sp:"Pediatrics",       sid:"13447",bk:"",ln:"",dn:"",co:{n:"Samir Al-Shammari",r:"Father",d:"regular",a:[]}},
+  {id:19, n:"Hamad Al-Rasheed",   m:"MRN-99001",ward:"Medical Ward 1",   room:"MW1-Room 212", diet:"cardiac", st:"admitted",  al:[],                 dr:"DR. WALEED AL-RASHEED", sp:"Cardiology",        sid:"14563",bk:"Oat bran, skimmed milk, berries",ln:"Steamed salmon, mixed veg, quinoa",dn:"Grilled chicken, asparagus, brown rice",co:null},
+  {id:20, n:"Dalal Al-Anazi",     m:"MRN-10188",ward:"LTACO 2",          room:"LTC2-Room 31", diet:"diabetic",st:"admitted",  al:["Penicillin"],     dr:"DR. DALAL AL-ANAZI",    sp:"Long-Term Care",    sid:"14891",bk:"Boiled eggs, wheat toast, tea",ln:"Grilled turkey, green beans, bulgur",dn:"Grilled fish, salad, barley",co:{n:"Tariq Al-Anazi",r:"Son",d:"regular",a:[]}},
+  {id:21, n:"Mansour Al-Balawi",  m:"MRN-21275",ward:"ICU Step-Down",    room:"SDP-Bed 3",    diet:"liquid",  st:"admitted",  al:[],                 dr:"DR. HASSAN AL-AMRI",    sp:"Intensive Care",    sid:"13441",bk:"Warm broth, juice",ln:"Clear soup, juice, water",dn:"Protein shake, broth, gelatin",co:null},
+  {id:22, n:"Wafa Al-Ghamdi",     m:"MRN-32362",ward:"OB Ward 1",        room:"OB1-Room 11",  diet:"regular", st:"admitted",  al:[],                 dr:"DR. SARA AL-DOSARI",    sp:"Obstetrics",        sid:"14108",bk:"Cheese, labneh, toast, juice",ln:"Lentil soup, grilled chicken, rice, fruit",dn:"Grilled meat, salad, bread",co:null},
+  {id:23, n:"Saad Al-Zahrani",    m:"MRN-43449",ward:"Surgical Ward 2",  room:"SW2-Room 120", diet:"npo",     st:"admitted",  al:["Iodine"],         dr:"DR. KHALID AL-SHEHRI",  sp:"General Surgery",   sid:"14047",bk:"",ln:"",dn:"",co:null},
+  {id:24, n:"Hessa Al-Otaibi",    m:"MRN-54536",ward:"Pediatric Ward 1", room:"PW1-Room 418", diet:"soft",    st:"admitted",  al:[],                 dr:"DR. NAWAF AL-SUBAIE",   sp:"Pediatrics",        sid:"13447",bk:"Soft scrambled eggs, warm milk",ln:"Mashed potato, soft chicken, banana",dn:"Soft rice, pureed veg, warm milk",co:{n:"Lama Al-Otaibi",r:"Mother",d:"regular",a:["Gluten"]}},
+  {id:25, n:"Turki Al-Harthi",    m:"MRN-65623",ward:"Medical Ward 2",   room:"MW2-Room 322", diet:"renal",   st:"isolated",  al:["Eggs"],           dr:"DR. TURKI AL-HARTHI",   sp:"Nephrology",        sid:"13790",bk:"White toast, apple juice",ln:"Low-potassium soup, white bread, apple juice",dn:"Boiled chicken, white rice, tea",co:null},
+  {id:26, n:"Abeer Al-Rashidi",   m:"MRN-76710",ward:"Oncology Unit",    room:"ONC-Room 309", diet:"liquid",  st:"admitted",  al:[],                 dr:"DR. FAISAL AL-SUBAIE",  sp:"Oncology",          sid:"14312",bk:"Clear broth, juice",ln:"Clear broth, electrolyte drink, gelatin",dn:"Warm broth, protein drink",co:null},
+  {id:27, n:"Nawaf Al-Subaie",    m:"MRN-87797",ward:"ICU",              room:"ICU-Bed 6",    diet:"npo",     st:"admitted",  al:["Penicillin","Sulfa"],dr:"DR. HASSAN AL-AMRI",  sp:"Intensive Care",    sid:"13441",bk:"",ln:"",dn:"",co:null},
+  {id:28, n:"Ghada Al-Enezi",     m:"MRN-98884",ward:"Surgical Ward 1",  room:"SW1-Room 207", diet:"regular", st:"admitted",  al:[],                 dr:"DR. MAJED AL-ANAZI",    sp:"Colorectal Surgery",sid:"14102",bk:"Ful medames, egg, bread, tea",ln:"Grilled meat, vegetable soup, rice, yogurt",dn:"Chicken soup, bread, fruit",co:null},
+  {id:29, n:"Bader Al-Shehri",    m:"MRN-09971",ward:"LTACO 1",          room:"LTC1-Room 28", diet:"diabetic",st:"admitted",  al:["Gluten"],         dr:"DR. DALAL AL-ANAZI",    sp:"Long-Term Care",    sid:"14891",bk:"Boiled egg, cucumber, tea",ln:"Grilled chicken, cauliflower rice, cucumber salad",dn:"Baked fish, steamed veg, barley",co:{n:"Nora Al-Shehri",r:"Wife",d:"regular",a:[]}},
+  {id:30, n:"Mona Al-Dossari",    m:"MRN-11058",ward:"Medical Ward 1",   room:"MW1-Room 219", diet:"cardiac", st:"discharged",al:[],                 dr:"DR. WALEED AL-RASHEED", sp:"Cardiology",        sid:"14563",bk:"",ln:"",dn:"",co:null},
+  {id:31, n:"Fares Al-Ajmi",      m:"MRN-22145",ward:"Pediatric Ward 2", room:"PW2-Room 512", diet:"regular", st:"admitted",  al:["Dairy","Eggs"],   dr:"DR. NAWAF AL-SUBAIE",   sp:"Pediatrics",        sid:"13447",bk:"",ln:"",dn:"",co:{n:"Ahmad Al-Ajmi",r:"Father",d:"regular",a:[]}},
+  {id:32, n:"Latifa Al-Mutairi",  m:"MRN-33232",ward:"OB Ward 2",        room:"OB2-Room 19",  diet:"regular", st:"admitted",  al:[],                 dr:"DR. SARA AL-DOSARI",    sp:"Obstetrics",        sid:"14108",bk:"Cheese, labneh, toast, juice",ln:"Chicken broth, toast, fruit cup, milk",dn:"Grilled chicken, rice, salad",co:null},
+  {id:33, n:"Majed Al-Anazi",     m:"MRN-44319",ward:"Surgical Ward 3",  room:"SW3-Room 114", diet:"soft",    st:"admitted",  al:["Shellfish"],      dr:"DR. MAJED AL-ANAZI",    sp:"Colorectal Surgery",sid:"14102",bk:"Soft oatmeal, warm milk",ln:"Soft pasta with tomato sauce, yogurt",dn:"Mashed potato, soft chicken, pudding",co:null},
+  {id:34, n:"Shahad Al-Balawi",   m:"MRN-55406",ward:"LTACO 2",          room:"LTC2-Room 35", diet:"liquid",  st:"admitted",  al:[],                 dr:"DR. DALAL AL-ANAZI",    sp:"Long-Term Care",    sid:"14891",bk:"Warm broth, juice",ln:"Fortified broth, juice, protein shake",dn:"Clear soup, gelatin, electrolyte drink",co:null},
+  {id:35, n:"Nasser Al-Shammari", m:"MRN-66493",ward:"Dialysis Unit",    room:"DIA-Chair 8",  diet:"renal",   st:"admitted",  al:[],                 dr:"DR. TURKI AL-HARTHI",   sp:"Nephrology",        sid:"13790",bk:"Low-P cereal, rice milk",ln:"Renal-safe plate, pasta, boiled chicken",dn:"White rice, boiled veg, water",co:null},
+  {id:36, n:"Arwa Al-Harthi",     m:"MRN-77580",ward:"ICU 2",            room:"ICU2-Bed 4",   diet:"npo",     st:"admitted",  al:[],                 dr:"DR. HASSAN AL-AMRI",    sp:"Intensive Care",    sid:"13441",bk:"",ln:"",dn:"",co:null},
+  {id:37, n:"Waleed Al-Rasheed",  m:"MRN-88667",ward:"Medical Ward 2",   room:"MW2-Room 330", diet:"diabetic",st:"admitted",  al:["Nuts"],           dr:"DR. MONA AL-FAISAL",    sp:"Internal Medicine", sid:"13892",bk:"Whole wheat toast, boiled egg, tea",ln:"Grilled chicken breast, mixed salad, barley",dn:"Baked fish, steamed broccoli, quinoa",co:null},
+  {id:38, n:"Nada Al-Qahtani",    m:"MRN-99754",ward:"Oncology Unit",    room:"ONC-Room 312", diet:"soft",    st:"isolated",  al:[],                 dr:"DR. FAISAL AL-SUBAIE",  sp:"Oncology",          sid:"14312",bk:"Soft porridge, warm milk",ln:"Soft rice pudding, banana puree, warm milk",dn:"Soft pasta, yogurt, fruit puree",co:null},
+  {id:39, n:"Khaled Al-Ghamdi",   m:"MRN-10841",ward:"ICU Step-Down",    room:"SDP-Bed 10",   diet:"cardiac", st:"admitted",  al:["Iodine"],         dr:"DR. WALEED AL-RASHEED", sp:"Cardiology",        sid:"14563",bk:"Oatmeal, berries, skimmed milk",ln:"Low-sodium grilled chicken, steamed carrots",dn:"Baked salmon, quinoa, green beans",co:null},
+  {id:40, n:"Rawan Al-Zahrani",   m:"MRN-21928",ward:"Pediatric Ward 1", room:"PW1-Room 424", diet:"regular", st:"discharged",al:[],                 dr:"DR. NAWAF AL-SUBAIE",   sp:"Pediatrics",        sid:"13447",bk:"",ln:"",dn:"",co:null}
+];
+
+function mk(){return CM==='breakfast'?'bk':CM==='lunch'?'ln':'dn';}
+function dlbl(d){var l={regular:'Regular',diabetic:'Diabetic',npo:'NPO',cardiac:'Cardiac',renal:'Renal',liquid:'Clear Liquid',soft:'Soft Diet'};return l[d]||d;}
+function dbadge(d){var m={regular:'br',diabetic:'bd',npo:'bn',cardiac:'bc',renal:'bk',liquid:'bl2',soft:'bs'};return '<span class="badge '+(m[d]||'br')+'">'+dlbl(d)+'</span>';}
+function sbadge(s){if(s==='admitted')return '<span class="sa">&#10003; Admitted</span>';if(s==='discharged')return '<span class="sdis">&#8592; Discharged</span>';if(s==='isolated')return '<span class="siso">&#9888; Isolated</span>';return '';}
+function atxt(a){return a.length?a.join(', '):'None';}
+function atags(a){if(!a.length)return '<span style="color:#bbb;font-size:12px;">None</span>';return a.map(function(x){return '<span class="at">&#9888; '+x+'</span>';}).join('');}
+function mval(p){if(p.diet==='npo')return '<span class="npov">NPO &#8212; Nil by mouth</span>';if(p.st==='discharged')return '<span class="nmv">&#8212; Discharged</span>';var m=p[mk()];if(!m)return '<span class="nmv">&#8212; No order</span>';return '<span class="mv">&#10003; '+m+'</span>';}
+function ft(ts){if(!ts)return '';return new Date(ts).toLocaleTimeString('en-SA',{hour:'2-digit',minute:'2-digit'});}
+function dmn(a,b){return Math.round((b-a)/60000);}
+
+function setMeal(m){
+  CM=m;
+  document.getElementById('bb').className='mbtn'+(m==='breakfast'?' ab':'');
+  document.getElementById('bl').className='mbtn'+(m==='lunch'?' al':'');
+  document.getElementById('bd').className='mbtn'+(m==='dinner'?' ad':'');
+  render();
+}
+function kSend(id){
+  if(!DS[id])DS[id]={};DS[id].s=Date.now();DS[id].a=null;
+  var p=P[id-1];
+  DS[id].ward=p?p.ward:''; DS[id].name=p?p.n:''; DS[id].mrn=p?p.m:''; DS[id].room=p?p.room:''; DS[id].diet=p?p.diet:'';
+  var kb=document.getElementById('kb'+id),nb=document.getElementById('nb'+id);
+  if(kb){kb.className='db kd';kb.innerHTML='&#128662; Dispatched '+ft(DS[id].s);kb.disabled=true;}
+  if(nb)nb.style.display='inline-flex';
+}
+function nConf(id){
+  if(!DS[id]||!DS[id].s)return;DS[id].a=Date.now();
+  var nb=document.getElementById('nb'+id),dt=document.getElementById('dt'+id);
+  if(nb){nb.className='db nd';nb.innerHTML='&#10003; Arrived '+ft(DS[id].a);nb.disabled=true;}
+  if(dt)dt.innerHTML='<span class="dur">&#9201; '+dmn(DS[id].s,DS[id].a)+' min</span>';
+  logKpi('Patient',DS[id].ward,DS[id].name,DS[id].mrn,DS[id].room,DS[id].diet,CM,DS[id].s,DS[id].a);
+}
+function uSend(ward){
+  if(!UDS[ward])UDS[ward]={};UDS[ward].s=Date.now();UDS[ward].a=null;
+  var wid=ward.replace(/ /g,'_');
+  var kb=document.getElementById('ukb'+wid),nb=document.getElementById('unb'+wid);
+  if(kb){kb.className='udb ukd';kb.innerHTML='&#128662; Food Left Kitchen &#8212; '+ft(UDS[ward].s);kb.disabled=true;}
+  if(nb)nb.style.display='inline-flex';
+}
+function uConf(ward){
+  if(!UDS[ward]||!UDS[ward].s)return;UDS[ward].a=Date.now();
+  var wid=ward.replace(/ /g,'_');
+  var nb=document.getElementById('unb'+wid),dt=document.getElementById('udt'+wid);
+  if(nb){nb.className='udb und';nb.innerHTML='&#10003; Ward Confirmed &#8212; '+ft(UDS[ward].a);nb.disabled=true;}
+  if(dt)dt.innerHTML='<span class="udur">&#9201; '+dmn(UDS[ward].s,UDS[ward].a)+' min total delivery</span>';
+  logKpi('Unit',ward,'','','','',CM,UDS[ward].s,UDS[ward].a);
+}
+function openS(pidx,isCo){
+  var p=P[pidx];
+  var now=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  var ml=CM.charAt(0).toUpperCase()+CM.slice(1);
+  var h='';
+  if(!isCo){
+    var meal=p.diet==='npo'?'NPO - Nil by mouth':(p[mk()]||'No order');
+    document.getElementById('mtitle').textContent='Patient Meal Sticker';
+    h='<div class="shos"><span>Al Hammadi Hospital</span><span>'+now+'</span></div>'
+     +'<div class="srow"><span class="slb">Patient Name</span><span class="sva">'+p.n+'</span></div>'
+     +'<div class="srow"><span class="slb">MRN</span><span class="sva">'+p.m+'</span></div>'
+     +'<div class="srow"><span class="slb">Ward</span><span class="sva">'+p.ward+'</span></div>'
+     +'<div class="srow"><span class="slb">Room / Bed</span><span class="sva">'+p.room+'</span></div>'
+     +'<div class="srow"><span class="slb">Diet</span><span class="sva" style="font-weight:700;">'+dlbl(p.diet).toUpperCase()+'</span></div>'
+     +'<div class="srow"><span class="slb">Allergies</span><span class="sva" style="color:'+(p.al.length?'#C62828':'#888')+';">'+atxt(p.al)+'</span></div>'
+     +'<div class="srow"><span class="slb">'+ml+' Meal</span><span class="sva">'+meal+'</span></div>'
+     +'<div class="srow"><span class="slb">Entered by</span><span class="sva">Nurse ID '+p.sid+'</span></div>';
+  } else {
+    var c=p.co;
+    document.getElementById('mtitle').textContent='Companion Meal Sticker';
+    h='<div class="shos"><span>Al Hammadi Hospital &#8212; Companion</span><span>'+now+'</span></div>'
+     +'<div class="srow"><span class="slb">Companion</span><span class="sva">'+c.n+'</span></div>'
+     +'<div class="srow"><span class="slb">Relation</span><span class="sva">'+c.r+'</span></div>'
+     +'<div class="srow"><span class="slb">Patient</span><span class="sva">'+p.n+' ('+p.m+')</span></div>'
+     +'<div class="srow"><span class="slb">Ward</span><span class="sva">'+p.ward+'</span></div>'
+     +'<div class="srow"><span class="slb">Room / Bed</span><span class="sva">'+p.room+'</span></div>'
+     +'<div class="srow"><span class="slb">Diet</span><span class="sva" style="font-weight:700;">'+dlbl(c.d).toUpperCase()+'</span></div>'
+     +'<div class="srow"><span class="slb">Allergies</span><span class="sva" style="color:'+(c.a.length?'#C62828':'#888')+';">'+atxt(c.a)+'</span></div>';
+  }
+  SH=h;
+  document.getElementById('mcontent').innerHTML=h;
+  document.getElementById('MOD').classList.add('open');
+}
+function closeMod(){document.getElementById('MOD').classList.remove('open');}
+function doPrint(){
+  var w=window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html><head><title>Sticker</title><style>body{font-family:Arial,sans-serif;padding:20px;}.b{border:2px dashed #1565C0;border-radius:8px;padding:16px;max-width:400px;}.shos{font-size:13px;font-weight:700;color:#1565C0;border-bottom:2px solid #1565C0;padding-bottom:5px;margin-bottom:7px;display:flex;justify-content:space-between;}.srow{display:flex;gap:8px;margin-bottom:4px;font-size:13px;}.slb{font-weight:700;color:#555;min-width:110px;}</style></head><body><div class="b">'+SH+'</div></body></html>');
+  w.document.close();setTimeout(function(){w.print();},300);
+}
+function prtWard(ward){
+  var pts=P.filter(function(p){return p.ward===ward&&p.st!=='discharged';});
+  var now=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  var ml=CM.charAt(0).toUpperCase()+CM.slice(1);
+  var w=window.open('','_blank');
+  var css='.st{border:2px dashed #1565C0;border-radius:8px;padding:12px 16px;margin-bottom:16px;page-break-inside:avoid;font-family:Arial,sans-serif;}.shos{font-size:13px;font-weight:700;color:#1565C0;border-bottom:2px solid #1565C0;padding-bottom:4px;margin-bottom:6px;display:flex;justify-content:space-between;}.srow{display:flex;gap:6px;margin-bottom:3px;font-size:12px;}.slb{font-weight:700;color:#555;min-width:100px;}.comp{margin-top:8px;padding-top:6px;border-top:1px dashed #aaa;}.ctit{font-weight:700;color:#7B1FA2;font-size:11px;text-transform:uppercase;margin-bottom:4px;}';
+  w.document.write('<!DOCTYPE html><html><head><title>'+ward+'</title><style>body{font-family:Arial,sans-serif;padding:14px;}'+css+'</style></head><body>');
+  w.document.write('<h2 style="color:#1565C0;margin-bottom:12px;">'+ward+' &#8212; '+ml+' &#8212; '+now+'</h2>');
+  pts.forEach(function(p){
+    var meal=p.diet==='npo'?'NPO - Nil by mouth':(p[mk()]||'No order');
+    var ac=p.al.length?'#C62828':'#888';
+    w.document.write('<div class="st">');
+    w.document.write('<div class="shos"><span>Al Hammadi Hospital</span><span>'+now+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">Patient Name</span><span>'+p.n+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">MRN</span><span>'+p.m+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">Ward</span><span>'+p.ward+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">Room / Bed</span><span>'+p.room+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">Diet</span><span style="font-weight:700;">'+dlbl(p.diet).toUpperCase()+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">Allergies</span><span style="color:'+ac+';font-weight:700;">'+atxt(p.al)+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">'+ml+' Meal</span><span>'+meal+'</span></div>');
+    w.document.write('<div class="srow"><span class="slb">Nurse ID</span><span>'+p.sid+'</span></div>');
+    if(p.co){
+      var ca=p.co.a.length?p.co.a.join(', '):'None';var cac=p.co.a.length?'#C62828':'#888';
+      w.document.write('<div class="comp"><div class="ctit">Companion: '+p.co.r+'</div><div class="srow"><span class="slb">Name</span><span>'+p.co.n+'</span></div><div class="srow"><span class="slb">Diet</span><span style="font-weight:700;">'+dlbl(p.co.d).toUpperCase()+'</span></div><div class="srow"><span class="slb">Allergies</span><span style="color:'+cac+';font-weight:700;">'+ca+'</span></div></div>');
+    }
+    w.document.write('</div>');
+  });
+  w.document.write('</body></html>');w.document.close();setTimeout(function(){w.print();},300);
+}
+
+function prtDietList(ward){
+  var pts=P.filter(function(p){return p.ward===ward&&p.st!=='discharged';});
+  var now=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  var ml=CM.charAt(0).toUpperCase()+CM.slice(1);
+  var w=window.open('','_blank');
+  var dietGroups={};
+  pts.forEach(function(p){
+    var d=p.diet;
+    if(!dietGroups[d])dietGroups[d]=[];
+    dietGroups[d].push(p);
+  });
+  var css='body{font-family:Arial,sans-serif;padding:20px;color:#1a1a1a;}'
+    +'.title{font-size:18px;font-weight:700;color:#1565C0;border-bottom:3px solid #1565C0;padding-bottom:8px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;}'
+    +'.subtitle{font-size:13px;color:#555;font-weight:400;}'
+    +'.dgroup{margin-bottom:20px;break-inside:avoid;}'
+    +'.dhead{font-size:13px;font-weight:700;padding:6px 12px;border-radius:4px;margin-bottom:6px;display:flex;align-items:center;gap:8px;}'
+    +'.dhead.regular{background:#E8F5E9;color:#2E7D32;}'
+    +'.dhead.diabetic{background:#FFF3E0;color:#E65100;}'
+    +'.dhead.npo{background:#FFEBEE;color:#C62828;border:1px solid #FFCDD2;}'
+    +'.dhead.cardiac{background:#E3F2FD;color:#1565C0;}'
+    +'.dhead.renal{background:#EDE7F6;color:#4527A0;}'
+    +'.dhead.liquid{background:#E0F7FA;color:#00695C;}'
+    +'.dhead.soft{background:#FCE4EC;color:#AD1457;}'
+    +'table{width:100%;border-collapse:collapse;font-size:12px;}'
+    +'thead th{background:#f0f4f8;color:#555;font-weight:700;padding:7px 10px;text-align:left;border-bottom:2px solid #d0d9e3;font-size:11px;text-transform:uppercase;letter-spacing:.04em;}'
+    +'tbody td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:top;}'
+    +'tbody tr:nth-child(even){background:#f9f9f9;}'
+    +'.al{color:#C62828;font-weight:700;}'
+    +'.none{color:#aaa;}'
+    +'.comp{font-size:11px;color:#7B1FA2;margin-top:3px;}'
+    +'.npo-row{background:#fff5f5!important;}'
+    +'.footer{margin-top:20px;font-size:11px;color:#aaa;border-top:1px solid #eee;padding-top:8px;display:flex;justify-content:space-between;}';
+  w.document.write('<!DOCTYPE html><html><head><title>'+ward+' Diet List</title><style>'+css+'</style></head><body>');
+  w.document.write('<div class="title"><span>'+ward+' &mdash; '+ml+' Diet List</span><span class="subtitle">'+now+'</span></div>');
+  w.document.write('<p style="font-size:12px;color:#555;margin-bottom:16px;">Total patients: <b>'+pts.length+'</b> &nbsp;|&nbsp; Meal: <b>'+ml+'</b> &nbsp;|&nbsp; Date: <b>'+now+'</b></p>');
+  var dietOrder=['npo','regular','diabetic','cardiac','renal','liquid','soft'];
+  dietOrder.forEach(function(dkey){
+    if(!dietGroups[dkey])return;
+    var rows=dietGroups[dkey];
+    var dname=dlbl(dkey);
+    var cls=dkey;
+    w.document.write('<div class="dgroup">');
+    w.document.write('<div class="dhead '+cls+'">'+dname+' <span style="background:rgba(0,0,0,.12);border-radius:999px;padding:1px 8px;font-size:11px;">'+rows.length+' patient'+(rows.length>1?'s':'')+'</span></div>');
+    w.document.write('<table><thead><tr><th>#</th><th>Patient Name</th><th>MRN</th><th>Room / Bed</th><th>Diet</th><th>Allergies</th><th>'+ml+' Meal</th><th>Nurse ID</th></tr></thead><tbody>');
+    rows.forEach(function(p,i){
+      var meal=p.diet==='npo'?'<span style="color:#C62828;font-weight:700;">NPO - Nil by mouth</span>':(p[mk()]||'<span style="color:#aaa;">No order</span>');
+      var alStr=p.al.length?'<span class="al">'+p.al.join(', ')+'</span>':'<span class="none">None</span>';
+      var dietStr=dlbl(p.diet).toUpperCase();
+      var compStr='';
+      if(p.co)compStr='<div class="comp">&#128101; Companion: <b>'+p.co.n+'</b> ('+p.co.r+') &mdash; Diet: '+dlbl(p.co.d)+(p.co.a.length?' | Allergies: <span style="color:#C62828;">'+p.co.a.join(', ')+'</span>':'')+'</div>';
+      var rowCls=p.diet==='npo'?' class="npo-row"':'';
+      w.document.write('<tr'+rowCls+'><td>'+(i+1)+'</td><td><b>'+p.n+'</b>'+compStr+'</td><td style="font-family:monospace;">'+p.m+'</td><td>'+p.room+'</td><td style="font-weight:700;">'+dietStr+'</td><td>'+alStr+'</td><td>'+meal+'</td><td style="color:#555;font-family:monospace;">'+p.sid+'</td></tr>');
+    });
+    w.document.write('</tbody></table></div>');
+  });
+  // Any remaining diet types not in the order list
+  Object.keys(dietGroups).forEach(function(dkey){
+    if(dietOrder.indexOf(dkey)>=0)return;
+    var rows=dietGroups[dkey];
+    var dname=dlbl(dkey);
+    w.document.write('<div class="dgroup">');
+    w.document.write('<div class="dhead">'+dname+' ('+rows.length+')</div>');
+    w.document.write('<table><thead><tr><th>#</th><th>Patient Name</th><th>MRN</th><th>Room</th><th>Allergies</th><th>Meal</th><th>Staff ID</th></tr></thead><tbody>');
+    rows.forEach(function(p,i){
+      var meal=p[mk()]||'No order';
+      w.document.write('<tr><td>'+(i+1)+'</td><td>'+p.n+'</td><td>'+p.m+'</td><td>'+p.room+'</td><td>'+(p.al.length?p.al.join(', '):'None')+'</td><td>'+meal+'</td><td>'+p.sid+'</td></tr>');
+    });
+    w.document.write('</tbody></table></div>');
+  });
+  w.document.write('<div class="footer"><span>Food Services Kitchen System</span><span>'+now+' &mdash; '+ml+' Service</span></div>');
+  w.document.write('</body></html>');
+  w.document.close();setTimeout(function(){w.print();},300);
+}
+
+function exportKpiXLSX(){
+  if(!KPILOG.length){alert('No KPI data yet. Confirm some deliveries first.');return;}
+  var headers=['Date','Meal','Type','Ward','Patient Name','MRN','Room','Diet','Food Left Kitchen','Food Arrived','Delivery (min)'];
+  // Build HTML table that Excel can open
+  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">';
+  html+='<head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>KPI Report</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body>';
+  html+='<table border="1">';
+  // Title rows
+  html+='<tr><td colspan="11" style="font-size:16px;font-weight:bold;color:#1565C0;background:#E3F2FD;">Al Hammadi Hospital &mdash; Food Services KPI Report</td></tr>';
+  html+='<tr><td colspan="11" style="font-size:12px;color:#555;">Generated: '+new Date().toLocaleDateString('en-GB',{weekday:"long",year:"numeric",month:"long",day:"numeric"})+'</td></tr>';
+  html+='<tr><td colspan="11"></td></tr>';
+  // Summary
+  var totalDeliveries=KPILOG.filter(function(r){return r.deliveryMins!=='';});
+  var avg=totalDeliveries.length?Math.round(totalDeliveries.reduce(function(s,r){return s+Number(r.deliveryMins);},0)/totalDeliveries.length):0;
+  var fastest=totalDeliveries.length?Math.min.apply(null,totalDeliveries.map(function(r){return Number(r.deliveryMins);})):'N/A';
+  var slowest=totalDeliveries.length?Math.max.apply(null,totalDeliveries.map(function(r){return Number(r.deliveryMins);})):'N/A';
+  var onTime=totalDeliveries.filter(function(r){return Number(r.deliveryMins)<=30;}).length;
+  html+='<tr><td colspan="3" style="font-weight:bold;background:#f0f4f8;">Total Deliveries Logged</td><td colspan="8">'+KPILOG.length+'</td></tr>';
+  html+='<tr><td colspan="3" style="font-weight:bold;background:#f0f4f8;">Avg Delivery Time</td><td colspan="8">'+avg+' min</td></tr>';
+  html+='<tr><td colspan="3" style="font-weight:bold;background:#f0f4f8;">Fastest Delivery</td><td colspan="8">'+fastest+' min</td></tr>';
+  html+='<tr><td colspan="3" style="font-weight:bold;background:#f0f4f8;">Slowest Delivery</td><td colspan="8">'+slowest+' min</td></tr>';
+  html+='<tr><td colspan="3" style="font-weight:bold;background:#f0f4f8;">On Time (&#8804;30 min)</td><td colspan="8">'+onTime+' of '+totalDeliveries.length+'</td></tr>';
+  html+='<tr><td colspan="11"></td></tr>';
+  // Headers
+  html+='<tr>'+headers.map(function(h){return '<th style="background:#1565C0;color:#fff;font-weight:bold;padding:6px;">'+h+'</th>';}).join('')+'</tr>';
+  // Data rows
+  KPILOG.forEach(function(r,i){
+    var bg=i%2===0?'#fff':'#f9f9f9';
+    var minCol=r.deliveryMins!==''?(Number(r.deliveryMins)>30?'color:red;font-weight:bold':'color:green;font-weight:bold'):'';
+    html+='<tr style="background:'+bg+';">'
+      +'<td>'+r.date+'</td>'
+      +'<td>'+r.meal+'</td>'
+      +'<td>'+r.type+'</td>'
+      +'<td>'+r.ward+'</td>'
+      +'<td>'+r.patientName+'</td>'
+      +'<td>'+r.mrn+'</td>'
+      +'<td>'+r.room+'</td>'
+      +'<td>'+r.diet+'</td>'
+      +'<td>'+r.sentTime+'</td>'
+      +'<td>'+r.arrivedTime+'</td>'
+      +'<td style="'+minCol+'">'+r.deliveryMins+'</td>'
+      +'</tr>';
+  });
+  html+='</table></body></html>';
+  var blob=new Blob([html],{type:'application/vnd.ms-excel;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='AlHammadi_FoodKPI_'+new Date().toISOString().slice(0,10)+'.xls';
+  a.click();
+}
+
+var AW=[];P.forEach(function(p){if(AW.indexOf(p.ward)<0)AW.push(p.ward);});AW.sort();
+var wsel=document.getElementById('wf');
+AW.forEach(function(w){var o=document.createElement('option');o.value=w;o.textContent=w;wsel.appendChild(o);});
+
+function makeKbHandler(id){return function(){kSend(id);};}
+function makeNbHandler(id){return function(){nConf(id);};}
+function makeCoHandler(idx){return function(){openS(idx,true);};}
+function makeStkHandler(idx){return function(){openS(idx,false);};}
+function makeUSendHandler(ward){return function(){uSend(ward);};}
+function makeDietListHandler(ward){return function(){prtDietList(ward);};}
+function makeUConfHandler(ward){return function(){uConf(ward);};}
+function makePrtHandler(ward){return function(){prtWard(ward);};}
+
+function render(){
+  var wv=document.getElementById('wf').value,dv=document.getElementById('df').value,
+      sv=document.getElementById('sf').value,sr=document.getElementById('si').value.toLowerCase().trim();
+  var fl=P.filter(function(p){
+    if(wv&&p.ward!==wv)return false;
+    if(dv&&p.diet!==dv)return false;
+    if(sv&&p.st!==sv)return false;
+    if(sr&&p.n.toLowerCase().indexOf(sr)<0&&p.m.toLowerCase().indexOf(sr)<0)return false;
+    return true;
+  });
+  document.getElementById('rc').textContent='Showing '+fl.length+' of '+P.length+' patients';
+  document.getElementById('st').textContent=fl.length;
+  document.getElementById('sa').textContent=fl.filter(function(p){return p.st==='admitted';}).length;
+  document.getElementById('sdi').textContent=fl.filter(function(p){return p.st==='discharged';}).length;
+  document.getElementById('sn').textContent=fl.filter(function(p){return p.diet==='npo';}).length;
+  document.getElementById('sm').textContent=fl.filter(function(p){return p[mk()]&&p.diet!=='npo'&&p.st!=='discharged';}).length;
+  var grp={};fl.forEach(function(p){if(!grp[p.ward])grp[p.ward]=[];grp[p.ward].push(p);});
+  var cont=document.getElementById('main');cont.innerHTML='';
+  if(!fl.length){cont.innerHTML='<div style="padding:2rem 24px;text-align:center;color:#bbb;">No patients match filters.</div>';return;}
+  var nowDate=new Date();
+  var dc=document.createElement('div');dc.className='dh';
+  dc.textContent=nowDate.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'-');
+  cont.appendChild(dc);
+  var ml=CM.charAt(0).toUpperCase()+CM.slice(1);
+
+  Object.keys(grp).sort().forEach(function(ward){
+    var rows=grp[ward];
+    var wid=ward.replace(/ /g,'_');
+    var us=UDS[ward]||{};
+    var sec=document.createElement('div');sec.className='ws';
+
+    // --- Ward header (all in one row) ---
+    var wl=document.createElement('div');wl.className='wl';
+    var wlSpan=document.createElement('span');wlSpan.innerHTML='&#127973; '+ward;wl.appendChild(wlSpan);
+    var wlBadge=document.createElement('span');wlBadge.className='wc';wlBadge.textContent=rows.length;wl.appendChild(wlBadge);
+    var sep=document.createElement('span');sep.style.cssText='width:1px;height:16px;background:#c0d0e0;margin:0 4px;display:inline-block;';wl.appendChild(sep);
+    var ukb=document.createElement('button');ukb.id='ukb'+wid;
+    ukb.className=us.s?'udb ukd':'udb uki';
+    ukb.innerHTML=us.s?'&#128662; Food Left Kitchen &#8212; '+ft(us.s):'&#128662; Food Left Kitchen by Unit';
+    if(us.s)ukb.disabled=true;
+    ukb.addEventListener('click',makeUSendHandler(ward));
+    wl.appendChild(ukb);
+    var arr=document.createElement('span');arr.style.cssText='color:#bbb;';arr.textContent=' → ';wl.appendChild(arr);
+    var unb=document.createElement('button');unb.id='unb'+wid;
+    unb.className=us.a?'udb und':'udb uni';
+    unb.innerHTML=us.a?'&#10003; Ward Confirmed &#8212; '+ft(us.a):'&#10003; Ward: Confirm Food Arrived';
+    unb.style.display=us.s?'inline-flex':'none';
+    if(us.a)unb.disabled=true;
+    unb.addEventListener('click',makeUConfHandler(ward));
+    wl.appendChild(unb);
+    var udt=document.createElement('span');udt.id='udt'+wid;
+    if(us.s&&us.a)udt.innerHTML='<span class="udur">&#9201; '+dmn(us.s,us.a)+' min</span>';
+    wl.appendChild(udt);
+    var wpb=document.createElement('button');wpb.className='wpb';wpb.textContent='Print Unit Stickers';
+    wpb.addEventListener('click',makePrtHandler(ward));
+    wl.appendChild(wpb);
+    var dlb=document.createElement('button');dlb.className='wpb';dlb.style.cssText='background:#2E7D32;margin-left:4px;';dlb.textContent='Print Diet List';
+    dlb.addEventListener('click',makeDietListHandler(ward));
+    wl.appendChild(dlb);
+    sec.appendChild(wl);
+
+        // --- Patient cards ---
+    rows.forEach(function(p){
+      var pidx=p.id-1;
+      var s=DS[p.id]||{};
+      var cc='card'+(p.diet==='npo'?' npo':p.st==='discharged'?' dis':p.st==='isolated'?' iso':'');
+      var card=document.createElement('div');card.className=cc;
+
+      // Top section
+      var ctop=document.createElement('div');ctop.className='ctop';
+      ctop.innerHTML='<div class="ava"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>'
+        +'<div class="pi">'
+          +'<div class="pn">'+p.n+'</div>'
+          +'<div class="pm"><span>MRN: <b>'+p.m+'</b></span><span>Room: <b>'+p.room+'</b></span><span>'+sbadge(p.st)+'</span></div>'
+          +'<div class="pm" style="color:#888;margin-top:1px;"><span>'+p.dr+'</span><span style="color:#1565C0;">'+p.sp+'</span><span>Nurse ID: <b>'+p.sid+'</b></span></div>'
+        +'</div>';
+      var stk=document.createElement('button');stk.className='stb';stk.textContent='Sticker';
+      stk.addEventListener('click',makeStkHandler(pidx));
+      ctop.appendChild(stk);
+      card.appendChild(ctop);
+
+      // Diet/allergy/meal row
+      var cols=document.createElement('div');cols.className='cols';
+      cols.innerHTML='<div class="col"><div class="coll">Diet Type</div><div class="colv">'+dbadge(p.diet)+'</div></div>'
+        +'<div class="col"><div class="coll">Food Allergies</div><div class="colv">'+atags(p.al)+'</div></div>'
+        +'<div class="col"><div class="coll">'+ml+' Meal Order</div><div class="colv">'+mval(p)+'</div></div>';
+      card.appendChild(cols);
+
+      // Companion
+      if(p.co){
+        var ca2=p.co.a.length?p.co.a.join(', '):'None';
+        var caS=p.co.a.length?'color:#C62828;font-weight:700':'color:#aaa';
+        var cb=document.createElement('div');cb.className='cb';
+        cb.innerHTML='<span class="cl">&#128101; '+p.co.r+'</span>'
+          +'<span class="ci"><b>'+p.co.n+'</b> &nbsp;|&nbsp; Diet: <b>'+dlbl(p.co.d).toUpperCase()+'</b> &nbsp;|&nbsp; Allergies: <span style="'+caS+'">'+ca2+'</span></span>';
+        var csb=document.createElement('button');csb.className='csb';csb.textContent='Companion Sticker';
+        csb.addEventListener('click',makeCoHandler(pidx));
+        cb.appendChild(csb);
+        card.appendChild(cb);
+      }
+
+      // Delivery bar
+      var dbar=document.createElement('div');dbar.className='dbar';
+      var kb=document.createElement('button');kb.id='kb'+p.id;
+      kb.className=s.s?'db kd':'db ki';
+      kb.innerHTML=s.s?'&#128662; Dispatched '+ft(s.s):'&#128662; Food Left Kitchen';
+      if(s.s)kb.disabled=true;
+      kb.addEventListener('click',makeKbHandler(p.id));
+      dbar.appendChild(kb);
+      var arr2=document.createElement('span');arr2.style.color='#bbb';arr2.textContent=' \u2192 ';dbar.appendChild(arr2);
+      var nb=document.createElement('button');nb.id='nb'+p.id;
+      nb.className=s.a?'db nd':'db ni';
+      nb.innerHTML=s.a?'&#10003; Arrived '+ft(s.a):'&#10003; Confirm Food Arrived';
+      nb.style.display=s.s?'inline-flex':'none';
+      if(s.a)nb.disabled=true;
+      nb.addEventListener('click',makeNbHandler(p.id));
+      dbar.appendChild(nb);
+      var dtspan=document.createElement('span');dtspan.id='dt'+p.id;
+      if(s.s&&s.a)dtspan.innerHTML='<span class="dur">&#9201; '+dmn(s.s,s.a)+' min</span>';
+      dbar.appendChild(dtspan);
+      var sidspan=document.createElement('span');sidspan.style.cssText='margin-left:auto;font-size:11px;color:#555;';
+      sidspan.innerHTML='Entered by: Nurse ID <b style="color:#1565C0;">'+p.sid+'</b>';
+      dbar.appendChild(sidspan);
+      card.appendChild(dbar);
+
+      sec.appendChild(card);
+    });
+    cont.appendChild(sec);
+  });
+}
+
+document.getElementById('exportKpiXlsxBtn').addEventListener('click',exportKpiXLSX);
+document.getElementById('wf').addEventListener('change',render);
+document.getElementById('df').addEventListener('change',render);
+document.getElementById('sf').addEventListener('change',render);
+document.getElementById('si').addEventListener('input',render);
+render();
+function tick(){var n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('en-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('dstamp').textContent=n.toLocaleDateString('en-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
